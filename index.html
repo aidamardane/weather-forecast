@@ -1,0 +1,257 @@
+
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+
+<head>
+    <!--we use this for persian language correctly-->
+    <meta charset="UTF-8">
+
+    <!--mobile view-->
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <meta name="description"
+          content="نمایش وضعیت آب و هوای شهرها">
+
+
+
+    <!-- it is the name of the tab at the explorer-->
+    <title>هوای شهر من</title>
+
+    <!--using CSS for style-->
+    <link rel="stylesheet" href="style.css">
+
+    <!--connecting to JavaScript file-->
+    <script src="script.js" defer></script>
+</head>
+
+<body>
+
+    <!--use this class for changing display in CSS-->
+    <main class="container">
+
+        <!--CSS class for this part-->
+        <header class="page-header">
+
+
+            <!--website title-->
+            <h1>هوای شهر من</h1>
+
+
+            <!--detailes after header-->
+            <p>
+                وضعیت آب و هوای شهر موردنظر خود را مشاهده کنید.
+            </p>
+
+        </header>
+
+
+        <!-- searching part of page and define CSS class-->
+        <section class="search-section">
+
+            <h2>جستجوی شهر</h2>
+
+            <form id="search-form">
+
+                <label for="city-input">
+                    نام شهر:
+                </label>
+
+                <div class="search-box">
+                    <!--input format-->
+                    <input
+                        type="text"
+                        id="city-input"
+                        name="city"
+                        placeholder="نام شهر را وارد کنید..."
+                        required
+                    >
+                    <!--defining search botton-->
+                    <button
+                        type="submit"
+                        id="search-button"
+                    >
+                        جستجو
+                    </button>
+
+                </div>
+
+            </form>
+
+
+            <!--we use this part for displaying the recent cities-->
+            <div id="recent-section" class="hidden">
+
+                <h3>شهرهای اخیر</h3>
+
+                <div id="recent-cities"></div>
+
+            </div>
+
+
+            <!-- this part shows the results of search-->
+            <div id="search-results" class="hidden">
+
+            </div>
+
+        </section>
+
+
+        <!-- display messages -->
+        <section
+            id="message-area"
+            aria-live="polite"
+        >
+
+            <p>
+                برای مشاهده وضعیت هوا، نام یک شهر را وارد کنید.
+            </p>
+
+        </section>
+
+
+        <!--use this part for weather information-->
+        <section
+            id="weather-section"
+            class="hidden"
+        >
+
+            <!--city info-->
+            <header class="weather-header">
+
+                <div>
+
+                    <h2 id="location-title">
+                        نام شهر
+                    </h2>
+
+                    <p id="updated-time"></p>
+
+                </div>
+
+                <!--we define a button for change unit of temprature-->
+                <button
+                    type="button"
+                    id="unit-button"
+                >
+                    تغییر واحد دما
+                </button>
+
+            </header>
+
+
+            <!--display current weather in this part-->
+            <article
+                id="current-card"
+                class="current-card day-theme"
+            >
+
+                <div class="current-top">
+
+                    <div>
+
+                        <p>وضعیت فعلی هوا</p>
+
+                        <h3 id="current-description">
+                            وضعیت هوا
+                        </h3>
+
+                        <p id="current-location">
+                            موقعیت جغرافیایی
+                        </p>
+
+                    </div>
+
+                    <div
+                        id="current-icon"
+                        class="weather-icon"
+                    >
+                        ☀️
+                    </div>
+
+                </div>
+
+
+                <!--current and apparent temp-->
+                <div class="temperature-row">
+
+                    <p id="current-temperature">
+                        --°
+                    </p>
+
+                    <div>
+
+                        <span>دمای احساسی</span>
+
+                        <strong id="apparent-temperature">
+                            --°
+                        </strong>
+
+                    </div>
+
+                </div>
+
+
+                <!--humidity and speed of wind-->
+                <div class="current-details">
+
+                    <div class="detail-item">
+
+                        <span>رطوبت</span>
+
+                        <strong id="humidity">
+                            --%
+                        </strong>
+
+                    </div>
+
+
+                    <div class="detail-item">
+
+                        <span>سرعت باد</span>
+
+                        <strong id="wind-speed">
+                            -- km/h
+                        </strong>
+
+                    </div>
+
+                </div>
+
+            </article>
+
+
+            <!-- forecasting next week-->
+            <section class="forecast-section">
+
+                <h2>
+                    پیش‌بینی هفت روز آینده
+                </h2>
+
+                <!--creating forecast list: it will be craeted with javascript-->
+                <div
+                    id="forecast-list"
+                    class="forecast-list"
+                >
+
+                </div>
+
+            </section>
+
+        </section>
+
+
+        <!-- bottom of the page-->
+        <footer class="page-footer">
+
+            <p>
+                اطلاعات هواشناسی با استفاده از سرویس Open-Meteo
+                دریافت می‌شود.
+            </p>
+
+        </footer>
+
+    </main>
+
+</body>
+</html>

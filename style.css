@@ -1,0 +1,890 @@
+
+/* =========================================
+   فونت و تنظیمات اولیه
+   ========================================= */
+
+@import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800&display=swap');
+
+
+:root {
+    --background: #080910;
+    --surface: #11121d;
+    --surface-light: #191a29;
+
+    --purple: #542b80;
+    --purple-light: #8052b5;
+
+    --blue: #102b50;
+    --blue-light: #1d4777;
+
+    --gold: #d6b36a;
+    --gold-light: #f0d99c;
+
+    --text: #f1f0f7;
+    --text-muted: #a5a4b5;
+
+    --border: #29283a;
+}
+
+
+/* selecting all HTML elements */
+
+* {
+    box-sizing: border-box;
+}
+
+
+/* general setting of page and customizing background */
+
+body {
+    margin: 0;
+    min-height: 100vh;
+
+    font-family: "Vazirmatn", Tahoma, Arial, sans-serif;
+
+    background-color: #101827;
+
+    background-image:
+        linear-gradient(
+            rgba(7, 13, 27, 0.48),
+            rgba(7, 13, 27, 0.65)
+        ),
+        url("weather-bg.jpg");
+
+    background-size: cover;
+    background-position: center center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+
+    color: var(--text);
+}
+
+
+/* setting buttons and inputs font and size */
+
+button,
+input {
+    font-family: inherit;
+    font-size: inherit;
+}
+
+
+/* setting page main container for standard dimensions */
+
+.container {
+    width: 90%;
+    max-width: 1100px;
+
+    margin: 0 auto;
+    padding: 35px 0;
+}
+
+
+/* website title */
+
+
+/* setting the page header */
+
+.page-header {
+    text-align: center;
+    margin-bottom: 35px;
+}
+
+/* styling the main title */
+
+.page-header h1 {
+    font-size: 36px;
+    font-weight: 800;
+
+    color: var(--gold-light);
+
+    margin-bottom: 10px;
+
+    text-shadow:
+        0 0 15px rgba(214, 179, 106, 0.25),
+        0 0 35px rgba(128, 82, 181, 0.2);
+}
+
+/* styling the header description */
+
+.page-header p {
+    color: var(--text-muted);
+    line-height: 2;
+    font-weight: 300;
+}
+
+
+/* styling the search section */
+
+.search-section {
+    background: rgba(20, 28, 48, 0.32);
+
+    backdrop-filter: blur(24px);
+    -webkit-backdrop-filter: blur(24px);
+
+    border: 1px solid rgba(255, 255, 255, 0.28);
+
+    border-radius: 22px;
+
+    padding: 27px;
+
+    box-shadow:
+        0 8px 32px rgba(0, 0, 0, 0.20),
+        inset 0 1px 1px rgba(255, 255, 255, 0.12);
+
+    margin-bottom: 20px;
+}
+
+
+/* styling the search title */
+
+.search-section h2 {
+    margin-top: 0;
+    margin-bottom: 20px;
+
+    font-size: 20px;
+    color: var(--gold);
+}
+
+/* setting the search label */
+
+.search-section label {
+    display: block;
+
+    margin-bottom: 10px;
+
+    font-weight: 500;
+    color: #d8d6e5;
+}
+
+
+/* placing input and button next to each other */
+
+.search-box {
+    display: flex;
+    gap: 10px;
+}
+
+
+/* styling the city name input */
+
+.search-box input {
+    flex: 1;
+
+    min-width: 0;
+
+    padding: 14px;
+
+    background: rgba(8, 13, 27, 0.35);
+
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+
+    border: 1px solid rgba(255, 255, 255, 0.25);
+
+    border-radius: 12px;
+
+    color: white;
+
+    outline: none;
+
+    transition: 0.25s;
+}
+
+
+/* input placeholder */
+
+.search-box input::placeholder {
+    color: #aaa9b9;
+}
+
+
+/* input focus effect */
+
+.search-box input:focus {
+    border-color: var(--gold);
+
+    box-shadow:
+        0 0 0 3px rgba(214, 179, 106, 0.10),
+        0 0 15px rgba(214, 179, 106, 0.12);
+}
+
+
+/* styling the search button */
+
+.search-box button {
+    padding: 12px 27px;
+
+    border: 1px solid #b99853;
+
+    border-radius: 12px;
+
+    background:
+        linear-gradient(
+            135deg,
+            #b89550,
+            #dfc17c
+        );
+
+    color: #17131b;
+
+    font-weight: 700;
+
+    cursor: pointer;
+
+    transition: 0.25s;
+}
+
+
+/* search button hover effect */
+
+.search-box button:hover {
+    background:
+        linear-gradient(
+            135deg,
+            #dfc17c,
+            #f3dfa9
+        );
+
+    box-shadow:
+        0 0 18px rgba(214, 179, 106, 0.25);
+
+    transform: translateY(-2px);
+}
+
+
+/* disabling the button */
+
+button:disabled {
+    opacity: 0.6;
+    cursor: wait;
+}
+
+
+
+/* setting space above recent cities and results */
+
+#recent-section,
+#search-results {
+    margin-top: 22px;
+}
+
+/* styling recent cities title */
+
+#recent-section h3 {
+    font-size: 16px;
+    color: var(--gold);
+}
+
+
+/* placing city buttons and search results in rows */
+
+#recent-cities,
+.search-results-list {
+    display: flex;
+
+    flex-wrap: wrap;
+
+    gap: 10px;
+}
+
+
+/* styling city buttons */
+
+.city-button {
+    padding: 9px 16px;
+
+    border: 1px solid #50416c;
+
+    border-radius: 10px;
+
+    background:
+        linear-gradient(
+            135deg,
+            #242036,
+            #171a2b
+        );
+
+    color: #d7c5f0;
+
+    cursor: pointer;
+
+    transition: 0.2s;
+}
+
+/* city button hover effect */
+
+.city-button:hover {
+    background: var(--purple);
+
+    border-color: var(--purple-light);
+
+    color: white;
+
+    box-shadow:
+        0 0 15px rgba(128, 82, 181, 0.25);
+}
+
+
+
+/* setting the message area */
+
+#message-area {
+    margin: 20px 0;
+}
+
+/* styling message boxes */
+
+#message-area p {
+    padding: 14px 18px;
+
+    border: 1px solid rgba(255, 255, 255, 0.22);
+
+    border-radius: 14px;
+
+    background: rgba(20, 28, 48, 0.35);
+
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+
+    color: #f1f0f7;
+
+    line-height: 2;
+}
+
+
+/* error message style */
+
+#message-area .error {
+    background-color: rgba(39, 20, 29, 0.65);
+
+    color: #ff9aab;
+
+    border-right: 4px solid #d34b70;
+}
+
+
+/* success message style */
+
+#message-area .success {
+    background-color: rgba(20, 37, 31, 0.65);
+
+    color: #8fe0b8;
+
+    border-right: 4px solid #39a77b;
+}
+
+
+/* warning message style */
+
+#message-area .warning {
+    background-color: rgba(41, 35, 24, 0.65);
+
+    color: #e9c77f;
+
+    border-right: 4px solid var(--gold);
+}
+
+
+
+/* setting the weather header layout */
+
+.weather-header {
+    display: flex;
+
+    justify-content: space-between;
+
+    align-items: center;
+
+    gap: 15px;
+
+    margin: 35px 0 22px;
+}
+
+/* styling the weather title */
+
+.weather-header h2 {
+    color: var(--gold-light);
+}
+
+/* styling the last updated time */
+
+#updated-time {
+    color: var(--text-muted);
+    font-size: 13px;
+}
+
+
+/* styling the temperature unit button */
+
+#unit-button {
+    padding: 11px 20px;
+
+    border: 1px solid #65518a;
+
+    border-radius: 11px;
+
+    background:
+        linear-gradient(
+            135deg,
+            #28213d,
+            #171c30
+        );
+
+    color: #d9c3f4;
+
+    cursor: pointer;
+
+    transition: 0.25s;
+}
+
+/* unit button hover effect */
+
+#unit-button:hover {
+    border-color: var(--gold);
+
+    color: var(--gold-light);
+
+    box-shadow:
+        0 0 15px rgba(128, 82, 181, 0.2);
+}
+
+
+
+
+/* styling the current weather card */
+
+.current-card {
+    padding: 32px;
+
+    border: 1px solid rgba(214, 179, 106, 0.25);
+
+    border-radius: 22px;
+
+    color: white;
+
+    box-shadow:
+        0 15px 40px rgba(0, 0, 0, 0.35),
+        0 0 30px rgba(50, 40, 100, 0.12);
+
+    transition: background 0.3s;
+}
+
+
+/* background style for daytime */
+
+.day-theme {
+    background:
+        radial-gradient(
+            circle at 85% 15%,
+            rgba(128, 82, 181, 0.35),
+            transparent 40%
+        ),
+        linear-gradient(
+            125deg,
+            #102b50,
+            #24203c,
+            #171522
+        );
+}
+
+
+/* background style for nighttime */
+
+.night-theme {
+    background:
+        radial-gradient(
+            circle at 85% 15%,
+            rgba(65, 38, 105, 0.35),
+            transparent 40%
+        ),
+        linear-gradient(
+            125deg,
+            #080d20,
+            #191329,
+            #10111d
+        );
+}
+
+
+/* setting the top part of the weather card */
+
+.current-top {
+    display: flex;
+
+    justify-content: space-between;
+
+    align-items: center;
+}
+
+/* styling the current weather title */
+
+.current-top h3 {
+    font-size: 24px;
+    color: var(--gold-light);
+}
+
+.current-top p {
+    color: #c3c4d5;
+}
+
+
+/* setting the weather icon size */
+
+.weather-icon {
+    font-size: 68px;
+
+    filter: drop-shadow(
+        0 0 15px rgba(214, 179, 106, 0.2)
+    );
+}
+
+
+
+
+/* placing temperature information in a row */
+
+.temperature-row {
+    display: flex;
+
+    align-items: center;
+
+    gap: 30px;
+
+    margin: 25px 0;
+}
+
+/* styling the current temperature */
+
+#current-temperature {
+    font-size: 68px;
+
+    font-weight: 800;
+
+    margin: 0;
+
+    color: var(--gold-light);
+
+    text-shadow:
+        0 0 20px rgba(214, 179, 106, 0.15);
+}
+
+/* styling temperature labels */
+
+.temperature-row span {
+    display: block;
+
+    margin-bottom: 8px;
+
+    color: #c3c4d5;
+}
+
+/* styling the feels like temperature */
+
+#apparent-temperature {
+    font-size: 23px;
+
+    color: white;
+}
+
+
+
+
+/* setting current weather details layout */
+
+.current-details {
+    display: flex;
+
+    flex-wrap: wrap;
+
+    gap: 15px;
+}
+
+/* styling each weather detail card */
+
+.detail-item {
+    min-width: 130px;
+
+    padding: 16px;
+
+    border: 1px solid rgba(214, 179, 106, 0.16);
+
+    border-radius: 13px;
+
+    background:
+        linear-gradient(
+            135deg,
+            rgba(255, 255, 255, 0.09),
+            rgba(255, 255, 255, 0.03)
+        );
+
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 8px;
+}
+
+/* styling detail labels */
+
+.detail-item span {
+    color: #b7b6c8;
+    font-size: 14px;
+}
+
+/* styling detail values */
+
+.detail-item strong {
+    font-size: 19px;
+
+    color: var(--gold-light);
+}
+
+
+
+
+/* setting the forecast section */
+
+.forecast-section {
+    margin-top: 38px;
+}
+
+/* styling the forecast title */
+
+.forecast-section h2 {
+    margin-bottom: 20px;
+
+    color: var(--gold-light);
+}
+
+
+/* creating seven forecast cards with Grid */
+
+.forecast-list {
+    display: grid;
+
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+
+    gap: 13px;
+}
+
+
+/* styling each forecast card */
+
+.forecast-card {
+    padding: 17px 9px;
+
+    background: rgba(18, 27, 43, 0.45);
+
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+
+    border: 1px solid rgba(255, 255, 255, 0.22);
+
+    border-radius: 16px;
+
+    text-align: center;
+
+    box-shadow:
+        0 8px 22px rgba(0, 0, 0, 0.2),
+        inset 0 1px 1px rgba(255, 255, 255, 0.08);
+
+    transition: 0.25s;
+}
+
+.forecast-card:hover {
+    transform: translateY(-4px);
+
+    border-color: rgba(214, 179, 106, 0.55);
+
+    box-shadow:
+        0 10px 25px rgba(84, 43, 128, 0.18);
+}
+
+/* styling forecast day title */
+
+.forecast-card h3 {
+    font-size: 14px;
+
+    color: var(--gold-light);
+}
+
+/* setting forecast icon size and spacing */
+
+.forecast-icon {
+    font-size: 32px;
+
+    margin: 12px 0;
+}
+
+/* styling forecast description */
+
+.forecast-description {
+    font-size: 12px;
+
+    color: #b3b2c3;
+}
+
+/* placing high and low temperatures next to each other */
+
+.forecast-temperatures {
+    display: flex;
+
+    justify-content: center;
+
+    gap: 8px;
+
+    margin: 12px 0;
+
+    font-weight: 700;
+
+    color: var(--gold-light);
+}
+
+/* styling low temperature */
+
+.forecast-low {
+    color: #9298b2;
+}
+
+/* styling precipitation information */
+
+.precipitation {
+    color: #8bb9e8;
+
+    font-size: 12px;
+}
+
+
+
+
+/* styling the bottom part of the page */
+
+.page-footer {
+    margin-top: 40px;
+
+    text-align: center;
+
+    color: #77798d;
+
+    font-size: 13px;
+
+    line-height: 2;
+}
+
+
+
+/* hiding elements when needed */
+
+.hidden {
+    display: none !important;
+}
+
+
+
+
+@media (max-width: 600px) {
+
+    /* reducing page side spacing */
+
+    .container {
+        width: 94%;
+
+        padding-top: 20px;
+    }
+
+
+    /* changing search form layout to column */
+
+    .search-box {
+        flex-direction: column;
+    }
+
+
+    /* making search button full width */
+
+    .search-box button {
+        width: 100%;
+    }
+
+
+    /* changing weather header layout to column */
+
+    .weather-header {
+        flex-direction: column;
+
+        align-items: flex-start;
+    }
+
+
+    /* placing forecast cards under each other */
+
+    .forecast-list {
+        grid-template-columns: 1fr;
+    }
+
+
+    /* changing forecast card layout for mobile */
+
+    .forecast-card {
+        display: grid;
+
+        grid-template-columns: 1fr auto 1fr;
+
+        align-items: center;
+
+        gap: 10px;
+
+        text-align: right;
+    }
+
+
+    /* removing extra margin from forecast title */
+
+    .forecast-card h3 {
+        margin: 0;
+    }
+
+
+    /* removing extra margin from forecast icon */
+
+    .forecast-icon {
+        margin: 0;
+    }
+
+
+    /* removing extra margin from temperatures */
+
+    .forecast-temperatures {
+        margin: 0;
+    }
+
+
+    /* making precipitation information use full row */
+
+    .precipitation {
+        grid-column: 1 / -1;
+    }
+
+
+    /* reducing current temperature size */
+
+    #current-temperature {
+        font-size: 48px;
+    }
+
+
+    /* reducing weather icon size */
+
+    .weather-icon {
+        font-size: 48px;
+    }
+
+
+    /* reducing current weather card padding */
+
+    .current-card {
+        padding: 20px;
+    }
+
+}
