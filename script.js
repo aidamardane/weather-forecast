@@ -8,6 +8,9 @@ const GEOCODING_URL =
 const FORECAST_URL =
     "https://api.open-meteo.com/v1/forecast";
 
+// Local sample data for offline testing
+const SAMPLE_SEARCH_URL = "./data/search.json";
+const SAMPLE_FORECAST_URL = "./data/forecast.json";
 // Cache duration: thirty minutes
 const CACHE_DURATION = 30 * 60 * 1000;
 
@@ -151,28 +154,57 @@ function createGeocodingUrl(cityName) {
 
 /*  getting cities from the API */
 
+
 // search for a city by name
 async function searchCities(cityName) {
 
-    const url = createGeocodingUrl(cityName);
+    try {
 
-    // send a GET request
-    const response = await fetch(url);
+        const url = createGeocodingUrl(cityName);
 
-    // check if the HTTP response is successful
-    if (!response.ok) {
+        // Try the real API first
+        const response = await fetch(url);
 
-        throw new Error("خطا در دریافت اطلاعات شهرها");
+        if (!response.ok) {
+            throw new Error("خطا در دریافت اطلاعات شهرها");
+        }
+
+        const data = await response.json();
+
+        return data.results || [];
+
+    } catch (error) {
+
+        // Use local sample data if the API is unavailable
+        const sampleResponse = await fetch(SAMPLE_SEARCH_URL);
+
+        if (!sampleResponse.ok) {
+            throw new Error("سرویس جستجو و فایل نمونه در دسترس نیست");
+        }
+
+        const sampleData = await sampleResponse.json();
+
+        const normalizedCity = cityName.trim().toLowerCase();
+
+        // The sample data is for New York only
+        const isNewYork =
+            normalizedCity.includes("new york") ||
+            normalizedCity.includes("نیویورک");
+
+            if (!isNewYork) {
+                throw new Error("در حالت آفلاین فقط اطلاعات نمونه نیویورک موجود است");
+}
+
+        // Mark the result as sample data
+        return (sampleData.results || []).map(city => ({
+            ...city,
+            isSample: true
+        }));
 
     }
 
-    // convert the response to JSON
-    const data = await response.json();
-
-    // return an empty array if there are no results
-    return data.results || [];
-
 }
+
 
 
 /*  creating the cache key */
